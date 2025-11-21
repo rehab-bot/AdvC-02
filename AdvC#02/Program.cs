@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography.X509Certificates;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace AdvC_02
 {
@@ -197,19 +198,53 @@ namespace AdvC_02
             //    Console.WriteLine(arrayList[i]);
             //} 
             #endregion
-            Queue<Object> queue = new Queue<Object>();
-            queue.Enqueue(1);
-            queue.Enqueue("Apple");
-            queue.Enqueue(5.28);
-            foreach (var item in queue)
+            #region EX07
+            //Queue<Object> queue = new Queue<Object>();
+            //queue.Enqueue(1);
+            //queue.Enqueue("Apple");
+            //queue.Enqueue(5.28);
+            //foreach (var item in queue)
+            //{
+            //    Console.WriteLine(item);
+            //} 
+            #endregion
+            int target, count =0;
+            bool isParsed;
+            do
             {
-                Console.WriteLine(item);
+                Console.Write("Enter target value to search in stack: ");
+                isParsed = int.TryParse(Console.ReadLine(), out target);
+            } while (!isParsed);
+
+            Stack<int> stack = new Stack<int>();
+            stack.Push(10);
+            stack.Push(20);
+            stack.Push(30);
+            stack.Push(40);
+            stack.Push(50);
+            while (stack.Count > 0)
+            {
+              stack.TryPop(out int pop);
+                int item = pop;
+                if (item != target)
+                {
+                    count++;
+                }
+                else
+                {
+                    Console.WriteLine($"Target found after popping {count} elements.");
+                    break;
+                }
             }
+              if(true)
+                {
+                    Console.WriteLine($"Target was found successfully and the count = {count} ");
+                }
+            
 
 
 
-
-        }
+            }
 
     }
 }
