@@ -1,4 +1,5 @@
-﻿using System.Security.Cryptography.X509Certificates;
+﻿using System.Runtime.InteropServices;
+using System.Security.Cryptography.X509Certificates;
 
 namespace AdvC_02
 {
@@ -115,45 +116,66 @@ namespace AdvC_02
             //    Console.WriteLine(item);
             //} 
             #endregion
-          bool IsBalanced(string s)
-        {
-            Stack<char> stack = new Stack<char>();
+            #region EX04
+            //  bool IsBalanced(string s)
+            //{
+            //    Stack<char> stack = new Stack<char>();
 
-            foreach (char ch in s)
+            //    foreach (char ch in s)
+            //    {
+
+            //        if (ch == '(' || ch == '{' || ch == '[')
+            //        {
+            //            stack.Push(ch);
+            //        }
+            //        else if (ch == ')' || ch == '}' || ch == ']')
+            //        {
+
+            //            if (stack.Count == 0)
+            //                return false;
+
+            //            char top = stack.Pop();
+
+            //            if ((ch == ')' && top != '(') ||
+            //                (ch == '}' && top != '{') ||
+            //                (ch == ']' && top != '['))
+            //                return false;
+            //        }
+            //    }
+
+            //    return stack.Count == 0;
+            //}
+
+            //string input = "[()]{}";
+            //    if (IsBalanced(input))
+            //        Console.WriteLine("Balanced");
+            //    else
+            //        Console.WriteLine("Not Balanced"); 
+            #endregion
+            List<int> arr = new List<int>()
+           {
+               1, 5, 7, 8, 7, 3, 5, 7, 9, 8 
+            };
+           
+
+               for(int i = 0; i < arr.Count; i++)
+                { 
+                   for(int j = i+1; j < arr.Count; j++)
+                       {
+                            if(arr[i] == arr[j])
+                            {
+                                arr.RemoveAt(j);
+                               j--;
+                            }
+                       }
+                }
+
+
+            foreach (int item in arr)
             {
+                Console.WriteLine(item);
 
-                if (ch == '(' || ch == '{' || ch == '[')
-                {
-                    stack.Push(ch);
-                }
-                else if (ch == ')' || ch == '}' || ch == ']')
-                {
-
-                    if (stack.Count == 0)
-                        return false;
-
-                    char top = stack.Pop();
-
-                    if ((ch == ')' && top != '(') ||
-                        (ch == '}' && top != '{') ||
-                        (ch == ']' && top != '['))
-                        return false;
-                }
-            }
-
-            return stack.Count == 0;
-        }
-
-        string input = "[()]{}";
-            if (IsBalanced(input))
-                Console.WriteLine("Balanced");
-            else
-                Console.WriteLine("Not Balanced");
-
-
-
-            
-
+            }  
         }
     }
 }
