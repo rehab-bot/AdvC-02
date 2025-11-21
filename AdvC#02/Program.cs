@@ -1,4 +1,6 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
+using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography.X509Certificates;
 
@@ -179,21 +181,34 @@ namespace AdvC_02
 
             // }   
             #endregion
-            ArrayList arrayList = new ArrayList()
-            {
-                1, "Hello", 3.14, 'A', true
-            };
-            for (int i = arrayList.Count - 1; i >= 0; i--)
-            {
-                if (arrayList[i] is int num && num  % 2 != 0)
-                    arrayList.RemoveAt(i);
+            #region EX06
+            //ArrayList arrayList = new ArrayList()
+            //{
+            //    1, "Hello", 3.14, 'A', true
+            //};
+            //for (int i = arrayList.Count - 1; i >= 0; i--)
+            //{
+            //    if (arrayList[i] is int num && num  % 2 != 0)
+            //        arrayList.RemoveAt(i);
 
-            }
-            for (int i = 0; i < arrayList.Count; i++)
+            //}
+            //for (int i = 0; i < arrayList.Count; i++)
+            //{
+            //    Console.WriteLine(arrayList[i]);
+            //} 
+            #endregion
+            Queue<Object> queue = new Queue<Object>();
+            queue.Enqueue(1);
+            queue.Enqueue("Apple");
+            queue.Enqueue(5.28);
+            foreach (var item in queue)
             {
-                Console.WriteLine(arrayList[i]);
+                Console.WriteLine(item);
             }
-            
+
+
+
+
         }
 
     }
