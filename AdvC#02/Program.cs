@@ -1,4 +1,6 @@
-﻿namespace AdvC_02
+﻿using System.Security.Cryptography.X509Certificates;
+
+namespace AdvC_02
 {
     internal class Program
     {
@@ -88,31 +90,70 @@
             //    Console.WriteLine("NO");
             //} 
             #endregion
-            Stack<int> stack = new Stack<int>();
-            Queue<int> queue = new Queue<int>();
-            for (int i = 1; i <= 5; i++)
+            #region EX03
+            //Stack<int> stack = new Stack<int>();
+            //Queue<int> queue = new Queue<int>();
+            //for (int i = 1; i <= 5; i++)
+            //{
+            //    queue.Enqueue(i)  ;
+            //    Console.WriteLine(i);
+            //}
+
+            //Console.WriteLine("--------------------------------");
+            //while (queue.Count > 0)
+            //{
+            //    queue.TryDequeue(out int dq);
+            //    int item = dq;
+            //    stack.Push(item);
+            //}
+
+            //while (stack.Count > 0)
+            //{
+            //    stack.TryPop(out int pop);
+            //    int item = pop;
+            //    queue.Enqueue(item);
+            //    Console.WriteLine(item);
+            //} 
+            #endregion
+          bool IsBalanced(string s)
+        {
+            Stack<char> stack = new Stack<char>();
+
+            foreach (char ch in s)
             {
-                queue.Enqueue(i)  ;
-                Console.WriteLine(i);
+
+                if (ch == '(' || ch == '{' || ch == '[')
+                {
+                    stack.Push(ch);
+                }
+                else if (ch == ')' || ch == '}' || ch == ']')
+                {
+
+                    if (stack.Count == 0)
+                        return false;
+
+                    char top = stack.Pop();
+
+                    if ((ch == ')' && top != '(') ||
+                        (ch == '}' && top != '{') ||
+                        (ch == ']' && top != '['))
+                        return false;
+                }
             }
 
-            Console.WriteLine("--------------------------------");
-            while (queue.Count > 0)
-            {
-                queue.TryDequeue(out int dq);
-                int item = dq;
-                stack.Push(item);
-            }
+            return stack.Count == 0;
+        }
 
-            while (stack.Count > 0)
-            {
-                stack.TryPop(out int pop);
-                int item = pop;
-                queue.Enqueue(item);
-                Console.WriteLine(item);
-            }
-         
+        string input = "[()]{}";
+            if (IsBalanced(input))
+                Console.WriteLine("Balanced");
+            else
+                Console.WriteLine("Not Balanced");
 
 
-        }   }
+
+            
+
+        }
+    }
 }
