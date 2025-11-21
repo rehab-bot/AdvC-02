@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Reflection.Metadata;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography.X509Certificates;
 using static System.Net.Mime.MediaTypeNames;
@@ -257,50 +258,95 @@ namespace AdvC_02
             //    }
             //} 
             #endregion
-            ArrayList arrayList = new ArrayList()
+            #region EX10
+            //ArrayList arrayList = new ArrayList()
+            //{
+            //   1, 2,3 ,7,8,11,20
+            //};
+
+            //int target = 17;
+
+
+            //for (int i = 0; i < arrayList.Count; i++)
+            //{
+            //    int sum = 0;
+            //    ArrayList subarray = new ArrayList();
+
+            //    for (int j = i; j < arrayList.Count; j++)
+            //    {
+            //        int num = Convert.ToInt32(arrayList[j]);
+            //        sum += num;
+            //        subarray.Add(num);
+
+            //        if (sum == target)
+            //        {
+            //            foreach (int item in subarray)
+            //            {
+            //                Console.WriteLine(item);
+
+            //            }
+            //            break;
+            //        }
+
+            //        else if (sum > target)
+            //        {
+            //            break;
+            //        }
+            //    }
+            //}
+
+            #endregion
+            Queue<int> queue = new Queue<int>();
+            queue.Enqueue(1);
+            queue.Enqueue(2);
+            queue.Enqueue(3);
+            queue.Enqueue(4);
+            queue.Enqueue(5);
+            int k = 3;
+            ReverseFirstK(queue, k);
+
+            Console.WriteLine("Queue after reversing first K elements:");
+            foreach (var item in queue)
             {
-               1, 2,3 ,7,8,11,20
-            };
-           
-            int target = 17;
-
-
-            for (int i = 0; i < arrayList.Count; i++)
-            {
-                int sum = 0;
-                ArrayList subarray = new ArrayList();
-
-                for (int j = i; j < arrayList.Count; j++)
-                {
-                    int num = Convert.ToInt32(arrayList[j]);
-                    sum += num;
-                    subarray.Add(num);
-
-                    if (sum == target)
-                    {
-                        foreach (int item in subarray)
-                        {
-                            Console.WriteLine(item);
-
-                        }
-                        break;
-                    }
-
-                    else if (sum > target)
-                    {
-                        break;
-                    }
-                }
+                Console.WriteLine(item);
             }
-                     
-                
-
-            
-         
-
-
-
         }
 
+        static void ReverseFirstK(Queue<int> queue, int K)
+        {
+            if (K > queue.Count || K <= 0)
+            {
+                Console.WriteLine("Invalid K");
+                return;
+            }
+
+            Stack<int> stack = new Stack<int>();
+
+           
+            for (int i = 0; i < K; i++)
+            {
+                stack.Push(queue.Dequeue());
+            }
+
+            while (stack.Count > 0)
+            {
+                queue.Enqueue(stack.Pop());
+            }
+
+            int remaining = queue.Count - K;
+            for (int i = 0; i < remaining; i++)
+            {
+                queue.Enqueue(queue.Dequeue());
+            }
+        }
     }
+
+
+
+
+
+
 }
+
+
+
