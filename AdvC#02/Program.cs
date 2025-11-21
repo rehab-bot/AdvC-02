@@ -56,36 +56,63 @@
             //Console.WriteLine($"Count for query 2 : {count2}");
             //Console.WriteLine($"Count for query 3 : {count3}");
             #endregion
-            bool isParsed;
-            int size;
-            do
-            {
-                Console.Write("Enter size of array: ");
-                isParsed = int.TryParse(Console.ReadLine(), out size);
-            } while (!isParsed || size <= 0);
-            int[] arr = new int[size];
+            #region EX02
+            //bool isParsed;
+            //int size;
+            //do
+            //{
+            //    Console.Write("Enter size of array: ");
+            //    isParsed = int.TryParse(Console.ReadLine(), out size);
+            //} while (!isParsed || size <= 0);
+            //int[] arr = new int[size];
 
-            for (int i = 0; i < size; i++)
-            {
-                Console.Write($"Enter elemeent #{i + 1}: ");
-                isParsed = int.TryParse(Console.ReadLine(), out arr[i]);
-            } bool isPalindrome = true;
-            for (int i = 0, j = size-1; i < size; i++, j--)
-            {
-                if (arr[i] != arr[j])
-                {
-                    isPalindrome = false;
-                    break;
+            //for (int i = 0; i < size; i++)
+            //{
+            //    Console.Write($"Enter elemeent #{i + 1}: ");
+            //    isParsed = int.TryParse(Console.ReadLine(), out arr[i]);
+            //} bool isPalindrome = true;
+            //for (int i = 0, j = size-1; i < size; i++, j--)
+            //{
+            //    if (arr[i] != arr[j])
+            //    {
+            //        isPalindrome = false;
+            //        break;
 
-                }
+            //    }
+            //}
+            //if(isPalindrome) {
+            //    Console.WriteLine("YES");
+            //    }
+            //else
+            //    {
+            //    Console.WriteLine("NO");
+            //} 
+            #endregion
+            Stack<int> stack = new Stack<int>();
+            Queue<int> queue = new Queue<int>();
+            for (int i = 1; i <= 5; i++)
+            {
+                queue.Enqueue(i)  ;
+                Console.WriteLine(i);
             }
-            if(isPalindrome) {
-                Console.WriteLine("YES");
-                }
-            else
-                {
-                Console.WriteLine("NO");
+
+            Console.WriteLine("--------------------------------");
+            while (queue.Count > 0)
+            {
+                queue.TryDequeue(out int dq);
+                int item = dq;
+                stack.Push(item);
             }
-        }
-    }
+
+            while (stack.Count > 0)
+            {
+                stack.TryPop(out int pop);
+                int item = pop;
+                queue.Enqueue(item);
+                Console.WriteLine(item);
+            }
+         
+
+
+        }   }
 }
