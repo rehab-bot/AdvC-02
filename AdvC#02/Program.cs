@@ -1,69 +1,61 @@
-﻿using System.Collections.Generic;
-namespace AdvC_02
+﻿namespace AdvC_02
 {
     internal class Program
     {
         static void Main(string[] args)
         {
-            int N, Q;
-            bool isparsed;
+            #region EX01
+            int[] arr = new int[3];
+
+            bool isParsed;
+            int q1, q2, q3;
+            int count1 = 0, count2 = 0, count3 = 0;
             do
             {
-                Console.Write("Enter the number of elements in the list: ");
-                isparsed = int.TryParse(Console.ReadLine(), out N);
-            } while (!isparsed || N <= 0);
+                Console.Write($"Enter query #1 : ");
+                isParsed = int.TryParse(Console.ReadLine(), out q1);
 
-            do
+                Console.Write($"Enter query #2 : ");
+                isParsed = int.TryParse(Console.ReadLine(), out q2);
+
+                Console.Write($"Enter query #3 : ");
+                isParsed = int.TryParse(Console.ReadLine(), out q3);
+
+            } while (!isParsed);
+
+            for (int i = 0; i < 3; i++)
             {
-                Console.Write("Enter the number of queries: ");
-                isparsed = int.TryParse(Console.ReadLine(), out Q);
-            } while (!isparsed || Q <= 0);
 
+                Console.Write($"Enter elemeent #{i + 1}: ");
+                isParsed = int.TryParse(Console.ReadLine(), out arr[i]);
 
-
-
-            List<int> arr = new List<int>();
-
-            for (int i = 0; i < N; i++)
+            }
+            for (int i = 0; i < 3; i++)
             {
-                int value;
-                bool isParsed;
-
-          
-                do
+                if (arr[i] > q1)
                 {
-                    Console.Write($"Enter element {i + 1}: ");
-                    isParsed = int.TryParse(Console.ReadLine(), out value);
-                } while (!isParsed);
-
-                arr.Add(value);
+                    count1++;
+                }
             }
-
-          
-            foreach (int num in arr)
+            for (int i = 0; i < 3; i++)
             {
-                Console.WriteLine(num);
-            }
-        
-          
-            
-            for (int i = 0; i < Q; i++)
-            {
-                int X;
-            
-                do
+                if (arr[i] > q2)
                 {
-                    Console.Write($"Enter query {i + 1}: ");
-                    isparsed = int.TryParse(Console.ReadLine(), out X);
-                } while (!isparsed);
-                Console.WriteLine(List.countGreater(arr, X));
+                    count2++;
+                }
+
             }
-          
-            
-
-        }
-          
-
+            for (int i = 0; i < 3; i++)
+            {
+                if (arr[i] > q3)
+                {
+                    count3++;
+                }
+            }
+            Console.WriteLine($"Count for query 1 : {count1}");
+            Console.WriteLine($"Count for query 2 : {count2}");
+            Console.WriteLine($"Count for query 3 : {count3}");
+            #endregion
         }
     }
-
+}
