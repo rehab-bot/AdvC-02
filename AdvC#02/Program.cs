@@ -244,17 +244,60 @@ namespace AdvC_02
 
 
             #endregion
-            int[] arr01 = { 1, 2, 3, 5, 5 };
-            int[] arr02 = { 1, 2, 3, 4, 5 };
+            #region EX09
+            //int[] arr01 = { 1, 2, 3, 5, 5 };
+            //int[] arr02 = { 1, 2, 3, 4, 5 };
 
-            for (int i = 0; i < arr01.Length; i++)
+            //for (int i = 0; i < arr01.Length; i++)
+            //{
+            //    if (arr01[i] == arr02[i])
+            //    {
+            //        Console.WriteLine(arr02[i]);
+
+            //    }
+            //} 
+            #endregion
+            ArrayList arrayList = new ArrayList()
             {
-                if (arr01[i] == arr02[i])
+               1, 2,3 ,7,8,11,20
+            };
+           
+            int target = 17;
+
+
+            for (int i = 0; i < arrayList.Count; i++)
+            {
+                int sum = 0;
+                ArrayList subarray = new ArrayList();
+
+                for (int j = i; j < arrayList.Count; j++)
                 {
-                    Console.WriteLine(arr02[i]);
-                   
+                    int num = Convert.ToInt32(arrayList[j]);
+                    sum += num;
+                    subarray.Add(num);
+
+                    if (sum == target)
+                    {
+                        foreach (int item in subarray)
+                        {
+                            Console.WriteLine(item);
+
+                        }
+                        break;
+                    }
+
+                    else if (sum > target)
+                    {
+                        break;
+                    }
                 }
             }
+                     
+                
+
+            
+         
+
 
 
         }
