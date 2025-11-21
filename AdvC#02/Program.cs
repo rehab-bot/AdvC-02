@@ -208,43 +208,56 @@ namespace AdvC_02
             //    Console.WriteLine(item);
             //} 
             #endregion
-            int target, count =0;
-            bool isParsed;
-            do
-            {
-                Console.Write("Enter target value to search in stack: ");
-                isParsed = int.TryParse(Console.ReadLine(), out target);
-            } while (!isParsed);
+            #region EX08
+            //int target, count =0;
+            //bool isParsed;
+            //do
+            //{
+            //    Console.Write("Enter target value to search in stack: ");
+            //    isParsed = int.TryParse(Console.ReadLine(), out target);
+            //} while (!isParsed);
 
-            Stack<int> stack = new Stack<int>();
-            stack.Push(10);
-            stack.Push(20);
-            stack.Push(30);
-            stack.Push(40);
-            stack.Push(50);
-            while (stack.Count > 0)
+            //Stack<int> stack = new Stack<int>();
+            //stack.Push(10);
+            //stack.Push(20);
+            //stack.Push(30);
+            //stack.Push(40);
+            //stack.Push(50);
+            //while (stack.Count > 0)
+            //{
+            //  stack.TryPop(out int pop);
+            //    int item = pop;
+            //    if (item != target)
+            //    {
+            //        count++;
+            //    }
+            //    else
+            //    {
+            //        Console.WriteLine($"Target found after popping {count} elements.");
+            //        break;
+            //    }
+            //}
+            //  if(true)
+            //    {
+            //        Console.WriteLine($"Target was found successfully and the count = {count} ");
+            //    }
+
+
+            #endregion
+            int[] arr01 = { 1, 2, 3, 5, 5 };
+            int[] arr02 = { 1, 2, 3, 4, 5 };
+
+            for (int i = 0; i < arr01.Length; i++)
             {
-              stack.TryPop(out int pop);
-                int item = pop;
-                if (item != target)
+                if (arr01[i] == arr02[i])
                 {
-                    count++;
-                }
-                else
-                {
-                    Console.WriteLine($"Target found after popping {count} elements.");
-                    break;
+                    Console.WriteLine(arr02[i]);
+                   
                 }
             }
-              if(true)
-                {
-                    Console.WriteLine($"Target was found successfully and the count = {count} ");
-                }
-            
 
 
-
-            }
+        }
 
     }
 }
