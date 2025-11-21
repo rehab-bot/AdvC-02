@@ -5,57 +5,87 @@
         static void Main(string[] args)
         {
             #region EX01
-            int[] arr = new int[3];
+            //int[] arr = new int[3];
 
+            //bool isParsed;
+            //int q1, q2, q3;
+            //int count1 = 0, count2 = 0, count3 = 0;
+            //do
+            //{
+            //    Console.Write($"Enter query #1 : ");
+            //    isParsed = int.TryParse(Console.ReadLine(), out q1);
+
+            //    Console.Write($"Enter query #2 : ");
+            //    isParsed = int.TryParse(Console.ReadLine(), out q2);
+
+            //    Console.Write($"Enter query #3 : ");
+            //    isParsed = int.TryParse(Console.ReadLine(), out q3);
+
+            //} while (!isParsed);
+
+            //for (int i = 0; i < 3; i++)
+            //{
+
+            //    Console.Write($"Enter elemeent #{i + 1}: ");
+            //    isParsed = int.TryParse(Console.ReadLine(), out arr[i]);
+
+            //}
+            //for (int i = 0; i < 3; i++)
+            //{
+            //    if (arr[i] > q1)
+            //    {
+            //        count1++;
+            //    }
+            //}
+            //for (int i = 0; i < 3; i++)
+            //{
+            //    if (arr[i] > q2)
+            //    {
+            //        count2++;
+            //    }
+
+            //}
+            //for (int i = 0; i < 3; i++)
+            //{
+            //    if (arr[i] > q3)
+            //    {
+            //        count3++;
+            //    }
+            //}
+            //Console.WriteLine($"Count for query 1 : {count1}");
+            //Console.WriteLine($"Count for query 2 : {count2}");
+            //Console.WriteLine($"Count for query 3 : {count3}");
+            #endregion
             bool isParsed;
-            int q1, q2, q3;
-            int count1 = 0, count2 = 0, count3 = 0;
+            int size;
             do
             {
-                Console.Write($"Enter query #1 : ");
-                isParsed = int.TryParse(Console.ReadLine(), out q1);
+                Console.Write("Enter size of array: ");
+                isParsed = int.TryParse(Console.ReadLine(), out size);
+            } while (!isParsed || size <= 0);
+            int[] arr = new int[size];
 
-                Console.Write($"Enter query #2 : ");
-                isParsed = int.TryParse(Console.ReadLine(), out q2);
-
-                Console.Write($"Enter query #3 : ");
-                isParsed = int.TryParse(Console.ReadLine(), out q3);
-
-            } while (!isParsed);
-
-            for (int i = 0; i < 3; i++)
+            for (int i = 0; i < size; i++)
             {
-
                 Console.Write($"Enter elemeent #{i + 1}: ");
                 isParsed = int.TryParse(Console.ReadLine(), out arr[i]);
+            } bool isPalindrome = true;
+            for (int i = 0, j = size-1; i < size; i++, j--)
+            {
+                if (arr[i] != arr[j])
+                {
+                    isPalindrome = false;
+                    break;
 
-            }
-            for (int i = 0; i < 3; i++)
-            {
-                if (arr[i] > q1)
-                {
-                    count1++;
                 }
             }
-            for (int i = 0; i < 3; i++)
-            {
-                if (arr[i] > q2)
-                {
-                    count2++;
+            if(isPalindrome) {
+                Console.WriteLine("YES");
                 }
-
-            }
-            for (int i = 0; i < 3; i++)
-            {
-                if (arr[i] > q3)
+            else
                 {
-                    count3++;
-                }
+                Console.WriteLine("NO");
             }
-            Console.WriteLine($"Count for query 1 : {count1}");
-            Console.WriteLine($"Count for query 2 : {count2}");
-            Console.WriteLine($"Count for query 3 : {count3}");
-            #endregion
         }
     }
 }
