@@ -1,4 +1,5 @@
-﻿using System.Runtime.InteropServices;
+﻿using System.Collections;
+using System.Runtime.InteropServices;
 using System.Security.Cryptography.X509Certificates;
 
 namespace AdvC_02
@@ -152,30 +153,48 @@ namespace AdvC_02
             //    else
             //        Console.WriteLine("Not Balanced"); 
             #endregion
-            List<int> arr = new List<int>()
-           {
-               1, 5, 7, 8, 7, 3, 5, 7, 9, 8 
-            };
-           
-
-               for(int i = 0; i < arr.Count; i++)
-                { 
-                   for(int j = i+1; j < arr.Count; j++)
-                       {
-                            if(arr[i] == arr[j])
-                            {
-                                arr.RemoveAt(j);
-                               j--;
-                            }
-                       }
-                }
+            #region EX05
+            // List<int> arr = new List<int>()
+            //{
+            //    1, 5, 7, 8, 7, 3, 5, 7, 9, 8 
+            // };
 
 
-            foreach (int item in arr)
+            //    for(int i = 0; i < arr.Count; i++)
+            //     { 
+            //        for(int j = i+1; j < arr.Count; j++)
+            //            {
+            //                 if(arr[i] == arr[j])
+            //                 {
+            //                     arr.RemoveAt(j);
+            //                    j--;
+            //                 }
+            //            }
+            //     }
+
+
+            // foreach (int item in arr)
+            // {
+            //     Console.WriteLine(item);
+
+            // }   
+            #endregion
+            ArrayList arrayList = new ArrayList()
             {
-                Console.WriteLine(item);
+                1, "Hello", 3.14, 'A', true
+            };
+            for (int i = arrayList.Count - 1; i >= 0; i--)
+            {
+                if (arrayList[i] is int num && num  % 2 != 0)
+                    arrayList.RemoveAt(i);
 
-            }  
+            }
+            for (int i = 0; i < arrayList.Count; i++)
+            {
+                Console.WriteLine(arrayList[i]);
+            }
+            
         }
+
     }
 }
